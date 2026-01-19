@@ -13,6 +13,9 @@ import { Gif } from "@remotion/gif";
 import { z } from "zod";
 import { zColor } from "@remotion/zod-types";
 import { getAudioDurationInSeconds } from "@remotion/media-utils";
+import { loadFont } from "@remotion/google-fonts/PixelifySans";
+
+const { fontFamily: pixelifySansFont } = loadFont();
 
 export const objectShowSchema = z.object({
   image: z.string(),
@@ -43,7 +46,7 @@ export const calculateObjectShowMetadata: CalculateMetadataFunction<
   ObjectShowProps
 > = async ({ props }) => {
   const fps = 30;
-  const padSeconds = 1;
+  const padSeconds = 0.2;
   const defaultSeconds = 4;
 
   let audioDuration = defaultSeconds;
@@ -203,8 +206,9 @@ export const ObjectShow: React.FC<ObjectShowProps> = ({
           right: 0,
           textAlign: "center",
           color: "white",
-          fontSize: 64,
+          fontSize: 150,
           fontWeight: "bold",
+          fontFamily: pixelifySansFont,
           opacity: textOpacity,
           textShadow: "2px 2px 8px rgba(0, 0, 0, 0.8)",
         }}
