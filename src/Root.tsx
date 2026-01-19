@@ -2,6 +2,7 @@ import "./index.css";
 import { Composition } from "remotion";
 import { HelloWorld, myCompSchema } from "./HelloWorld";
 import { Logo, myCompSchema2 } from "./HelloWorld/Logo";
+import { ObjectShow, objectShowSchema, calculateObjectShowMetadata } from "./ObjectShow";
 
 // Each <Composition> is an entry in the sidebar!
 
@@ -40,6 +41,23 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{
           logoColor1: "#91dAE2" as const,
           logoColor2: "#86A8E7" as const,
+        }}
+      />
+
+      <Composition
+        id="ObjectShow"
+        component={ObjectShow}
+        calculateMetadata={calculateObjectShowMetadata}
+        width={1920}
+        height={1080}
+        schema={objectShowSchema}
+        defaultProps={{
+          image: "http://localhost:8000/pictureshow/farm-animal-2026-01-19/01.png",
+          style: "pixel",
+          text: "Hello, World!",
+          tts: "tts.mp3",
+          audio: "audio.mp3",
+          bg: "#090b0f",
         }}
       />
     </>
