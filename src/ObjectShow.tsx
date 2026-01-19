@@ -13,9 +13,13 @@ import { Gif } from "@remotion/gif";
 import { z } from "zod";
 import { zColor } from "@remotion/zod-types";
 import { getAudioDurationInSeconds } from "@remotion/media-utils";
-import { loadFont } from "@remotion/google-fonts/PixelifySans";
 
-const { fontFamily: pixelifySansFont } = loadFont();
+const pixeledFont = staticFile("Pixeled.ttf");
+
+const fontFace = new FontFace("Pixeled", `url(${pixeledFont})`);
+fontFace.load().then(() => {
+  document.fonts.add(fontFace);
+});
 
 export const objectShowSchema = z.object({
   image: z.string(),
@@ -103,7 +107,7 @@ export const ObjectShow: React.FC<ObjectShowProps> = ({
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
 
-  const imageSize = 864;
+  const imageSize = 700;
   const centerX = width / 2 - imageSize / 2;
   const centerY = height / 2 - imageSize / 2 + 50; // slightly below center
 
@@ -206,9 +210,9 @@ export const ObjectShow: React.FC<ObjectShowProps> = ({
           right: 0,
           textAlign: "center",
           color: "white",
-          fontSize: 150,
+          fontSize: 110,
           fontWeight: "bold",
-          fontFamily: pixelifySansFont,
+          fontFamily: "Pixeled",
           opacity: textOpacity,
           textShadow: "2px 2px 8px rgba(0, 0, 0, 0.8)",
         }}

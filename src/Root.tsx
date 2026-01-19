@@ -3,6 +3,11 @@ import { Composition } from "remotion";
 import { HelloWorld, myCompSchema } from "./HelloWorld";
 import { Logo, myCompSchema2 } from "./HelloWorld/Logo";
 import { ObjectShow, objectShowSchema, calculateObjectShowMetadata } from "./ObjectShow";
+import {
+  ObjectShows,
+  objectShowsSchema,
+  calculateObjectShowsMetadata,
+} from "./ObjectShows";
 
 // Each <Composition> is an entry in the sidebar!
 
@@ -54,11 +59,28 @@ export const RemotionRoot: React.FC = () => {
         height={1080}
         schema={objectShowSchema}
         defaultProps={{
-          image: "http://localhost:8000/pictureshow/farm-animal-2026-01-19/01.png",
+          image: "01.10x.gif",
           style: "pixel",
-          text: "Hello, World!",
-          tts: "tts.mp3",
-          audio: "audio.mp3",
+          text: "Sea Star",
+          tts: "01.tts.wav",
+          audio: "01.audio.mp3",
+          bg: "#090b0f",
+        }}
+      />
+
+      <Composition
+        id="ObjectShows"
+        component={ObjectShows}
+        calculateMetadata={calculateObjectShowsMetadata}
+        durationInFrames={360}
+        fps={30}
+        width={1920}
+        height={1080}
+        schema={objectShowsSchema}
+        defaultProps={{
+          rootDir: "",
+          names: ["Sea Star"],
+          style: "pixel",
           bg: "#090b0f",
         }}
       />

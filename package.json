@@ -37,6 +37,7 @@
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
+    "i:sys": "brew bundle",
     "upscale-gif": "npx ts-node --project scripts/tsconfig.json scripts/upscale-gif.ts"
   },
   "sideEffects": [
