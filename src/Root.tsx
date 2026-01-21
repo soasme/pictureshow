@@ -8,6 +8,11 @@ import {
   objectShowsSchema,
   calculateObjectShowsMetadata,
 } from "./ObjectShows";
+import {
+  ObjectMarch,
+  objectMarchSchema,
+  calculateObjectMarchMetadata,
+} from "./ObjectMarch";
 
 // Each <Composition> is an entry in the sidebar!
 
@@ -82,6 +87,24 @@ export const RemotionRoot: React.FC = () => {
           names: ["Sea Star"],
           style: "pixel",
           bg: "#090b0f",
+        }}
+      />
+
+      <Composition
+        id="ObjectMarch"
+        component={ObjectMarch}
+        calculateMetadata={calculateObjectMarchMetadata}
+        durationInFrames={300}
+        fps={30}
+        width={1920}
+        height={1080}
+        schema={objectMarchSchema}
+        defaultProps={{
+          rootDir: "",
+          names: ["Sea Star"],
+          style: "pixel",
+          bg: "#090b0f",
+          bgMusic: "01.audio.mp3",
         }}
       />
     </>
