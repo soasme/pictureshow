@@ -10,16 +10,12 @@ import {
   CalculateMetadataFunction,
 } from "remotion";
 import { Gif } from "@remotion/gif";
+import { loadFont } from "@remotion/google-fonts/PressStart2P";
 import { z } from "zod";
 import { zColor } from "@remotion/zod-types";
 import { getAudioDurationInSeconds } from "@remotion/media-utils";
 
-const pixeledFont = staticFile("Pixeled.ttf");
-
-const fontFace = new FontFace("Pixeled", `url(${pixeledFont})`);
-fontFace.load().then(() => {
-  document.fonts.add(fontFace);
-});
+const { fontFamily } = loadFont();
 
 export const objectShowSchema = z.object({
   image: z.string(),
@@ -212,7 +208,7 @@ export const ObjectShow: React.FC<ObjectShowProps> = ({
           color: "white",
           fontSize: 110,
           fontWeight: "bold",
-          fontFamily: "Pixeled",
+          fontFamily,
           opacity: textOpacity,
           textShadow: "2px 2px 8px rgba(0, 0, 0, 0.8)",
         }}
